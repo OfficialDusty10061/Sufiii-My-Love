@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Journey 💖</title>
+<style>
+body, html {
+  margin:0; padding:0; font-family:'Segoe UI',sans-serif;
+  overflow-x:hidden; scroll-behavior:smooth;
+  background: #000;
+  color:white;
+}
+
+/* Night sky canvas */
+canvas {position:fixed; top:0; left:0; width:100%; height:100%; z-index:-2; pointer-events:none;}
+
+h1 {
+  font-size:3em;
+  text-align:center;
+  position:fixed;
+  top:20px;
+  width:100%;
+  text-shadow:0 0 15px rgba(255,255,255,0.8);
+  z-index:5;
+  color:#FFD700;
+}
+
+#bigLove {
+  font-size:3em;
+  font-weight:bold;
+  text-align:center;
+  position:fixed;
+  top:80px;
+  width:100%;
+  z-index:5;
+  color:#FF69B4;
+  text-shadow: 0 0 10px #fff, 0 0 20px #FF69B4, 0 0 40px #FF1493;
+  animation: glow 2s infinite, pulse 2s infinite;
+}
+@keyframes glow {
+  0%,100%{text-shadow:0 0 15px #fff,0 0 30px #FF69B4,0 0 60px #FF1493;}
+  50%{text-shadow:0 0 20px #fff,0 0 40px #FF69B4,0 0 80px #FF1493;}
+}
+@keyframes pulse {0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+
+.section {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  font-size:1.7em;
+  opacity:0;
+  transform:translateY(50px);
+  transition: all 1s ease;
+}
+.section.visible {opacity:1; transform:translateY(0);}
+
+.hearts, .emoji {position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:-1;}
+.heart {position:absolute; width:20px; height:20px; background:rgba(255,0,0,0.7); transform:rotate(45deg);}
+.heart::before,.heart::after{content:''; position:absolute; width:20px; height:20px; background:rgba(255,0,0,0.7); border-radius:50%;}
+.heart::before{top:-10px;left:0;} .heart::after{left:-10px;top:0;}
+.emoji {font-size:2em; pointer-events:none;}
+</style>
+</head>
+<body>
+
+<h1>Our Journey Together 💖</h1>
+<div id="bigLove">I LOVE YOU, SUFIYAH ❤️🔥</div>
+
+<div class="section" id="section1">We walk hand in hand along golden beaches at sunset 🌅, laughing endlessly ❤️</div>
+<div class="section" id="section2">Two beautiful kids run around with curiosity and joy 👨‍👩‍👧‍👦💞</div>
+<div class="section" id="section3">Our vacations are magical — mountain hikes 🏔️, Paris streets and cozy cafés ☕, tropical islands 🌴🏝️</div>
+<div class="section" id="section4">Cosplays from superheroes to fantasy worlds 🦸‍♀️🦸‍♂️✨, laughing like kids again</div>
+<div class="section" id="section5">Every day we make memories: dancing under the stars 🌌, cooking together 🍲, stargazing 🌠</div>
+<div class="section" id="section6">Spontaneous road trips 🚗🎶, rainy-day cuddles 🌧️☕, late-night talks — full of love 💖</div>
+<div class="section" id="section7">Every heartbeat, every moment, every dream is ours together ❤️🔥</div>
+
+<div class="hearts" id="hearts"></div>
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+<canvas id="shootingStars"></canvas>
+
+<audio id="bg-music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/15/audio_1a2dc85b2f.mp3?filename=romantic-background-14563.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Helpers
+function random(min,max){return Math.random()*(max-min)+min;}
+
+// Section fade-in
+const sections=document.querySelectorAll('.section');
+function checkSections(){
+  const trigger=window.innerHeight*0.8;
+  sections.forEach((s,idx)=>{
+    if(s.getBoundingClientRect().top<trigger && !s.classList.contains('visible')){
+      s.classList.add('visible');
+      triggerEffects(idx);
+    }
+  });
+}
+window.addEventListener('scroll',checkSections);
+checkSections();
+
+// Hearts
+function createHeart(){
+  const heart=document.createElement('div'); heart.className='heart';
+  heart.style.left=random(0,100)+'vw';
+  heart.style.animationDuration=random(5,8)+'s';
+  document.getElementById('hearts').appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,300);
+
+// Cursor rainbow hearts
+document.addEventListener('mousemove',function(e){
+  const colors=['#FF1493','#FF4500','#FFD700','#00CED1','#8A2BE2','#FF69B4','#7CFC00','#00FFFF'];
+  const heart=document.createElement('div'); heart.className='heart';
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  heart.style.background=color; heart.style.width='15px'; heart.style.height='15px';
+  heart.style.left=(e.pageX-7)+'px'; heart.style.top=(e.pageY-7)+'px'; heart.style.position='absolute'; heart.style.transform='rotate(45deg)';
+  document.body.appendChild(heart);
+  const before=document.createElement('div'); const after=document.createElement('div');
+  [before,after].forEach((c,i)=>{c.style.width='15px'; c.style.height='15px'; c.style.background=color; c.style.borderRadius='50%'; c.style.position='absolute';});
+  before.style.top='-7px'; before.style.left='0px'; after.style.top='0px'; after.style.left='-7px';
+  heart.appendChild(before); heart.appendChild(after);
+  let posY=e.pageY-7, opacity=1;
+  const interval=setInterval(()=>{posY-=0.5; opacity-=0.02; heart.style.top=posY+'px'; heart.style.opacity=opacity;
+    if(opacity<=0){clearInterval(interval); heart.remove();}},16);
+});
+
+// Floating emojis
+function createEmoji(list){
+  const e=document.createElement('div'); e.className='emoji';
+  e.textContent=list[Math.floor(Math.random()*list.length)];
+  e.style.left=random(0,100)+'vw'; e.style.top=random(0,100)+'vh'; e.style.fontSize=random(20,50)+'px';
+  document.body.appendChild(e);
+  // Sparkles
+  const sparkleInterval=setInterval(()=>{
+    const sparkle=document.createElement('div'); sparkle.style.width=sparkle.style.height=random(3,6)+'px';
+    sparkle.style.background='rgba(255,255,255,'+Math.random()+')';
+    sparkle.style.position='absolute';
+    const rect=e.getBoundingClientRect();
+    sparkle.style.left=rect.left+random(-5,5)+'px';
+    sparkle.style.top=rect.top+random(-5,5)+'px';
+    sparkle.style.borderRadius='50%';
+    document.body.appendChild(sparkle);
+    let opacity=1,posY=parseFloat(sparkle.style.top);
+    const intv=setInterval(()=>{
+      posY-=0.3; opacity-=0.02; sparkle.style.top=posY+'px'; sparkle.style.opacity=opacity;
+      if(opacity<=0){clearInterval(intv); sparkle.remove();}
+    },16);
+  },50);
+  let moveX=random(-1,1), moveY=random(-1,1);
+  const floatInt=setInterval(()=>{e.style.top=(parseFloat(e.style.top)+moveY)+'px'; e.style.left=(parseFloat(e.style.left)+moveX)+'px';},50);
+  setTimeout(()=>{clearInterval(floatInt); clearInterval(sparkleInterval); e.remove();},10000);
+}
+setInterval(()=>createEmoji(["🌟","☁️","☀️","❤️","✨","💫"]),400);
+
+// Canvases
+const starCanvas=document.getElementById('stars'), starCtx=starCanvas.getContext('2d');
+const fCanvas=document.getElementById('fireworks'), fCtx=fCanvas.getContext('2d');
+const sCanvas=document.getElementById('shootingStars'), sCtx=sCanvas.getContext('2d');
+
+function resizeCanvas(){[starCanvas,fCanvas,sCanvas].forEach(c=>{c.width=window.innerWidth; c.height=window.innerHeight;});}
+window.addEventListener('resize',resizeCanvas); resizeCanvas();
+
+// Stars
+let stars=[];
+for(let i=0;i<200;i++){stars.push({x:random(0,window.innerWidth),y:random(0,window.innerHeight),r:random(1,1.5),alpha:random(0,1)});}
+function drawStars(){starCtx.clearRect(0,0,starCanvas.width,starCanvas.height);
+  stars.forEach(s=>{s.alpha+= (Math.random()-0.5)*0.05; if(s.alpha<0)s.alpha=0;if(s.alpha>1)s.alpha=1;
+    starCtx.beginPath(); starCtx.arc(s.x,s.y,s.r,0,Math.PI*2); starCtx.fillStyle='rgba(255,255,255,'+s.alpha+')'; starCtx.fill();
+  }); requestAnimationFrame(drawStars);}
+drawStars();
+
+// Fireworks
+let particles=[];
+function createFirework(x,y,colors){for(let i=0;i<50;i++){particles.push({x:x,y:y,angle:random(0,Math.PI*2),speed:random(2,6),radius:2,color:colors[Math.floor(Math.random()*colors.length)],life:100});}}
+function updateParticles(){fCtx.clearRect(0,0,fCanvas.width,fCanvas.height);
+  for(let i=particles.length-1;i>=0;i--){const p=particles[i]; p.x+=Math.cos(p.angle)*p.speed; p.y+=Math.sin(p.angle)*p.speed; p.speed*=0.95; p.life--;
+    fCtx.beginPath(); fCtx.arc(p.x,p.y,p.radius,0,Math.PI*2); fCtx.fillStyle=p.color; fCtx.fill();
+    if(p.life<=0) particles.splice(i,1);
+  } requestAnimationFrame(updateParticles);}
+updateParticles();
+
+// Shooting stars
+let shootingStars=[];
+function createShootingStar(){shootingStars.push({x:random(0,window.innerWidth),y:random(0,window.innerHeight/2),len:random(100,200),speed:random(8,15),angle:random(-0.3,-0.7)});}
+function updateShootingStars(){sCtx.clearRect(0,0,sCanvas.width,sCanvas.height);
+  for(let i=shootingStars.length-1;i>=0;i--){const st=shootingStars[i]; st.x+=st.speed*Math.cos(st.angle); st.y+=st.speed*Math.sin(st.angle);
+    sCtx.beginPath(); sCtx.moveTo(st.x,st.y); sCtx.lineTo(st.x-st.len*Math.cos(st.angle),st.y-st.len*Math.sin(st.angle));
+    sCtx.strokeStyle='white'; sCtx.lineWidth=2; sCtx.stroke();
+    if(st.x>window.innerWidth || st.y>window.innerHeight) shootingStars.splice(i,1);
+  } requestAnimationFrame(updateShootingStars);}
+updateShootingStars();
+
+// Section effects
+const sectionEffects=[
+  {colors:["#FFD700","#FFA500","#FFFF00"],emojis:["🌅","❤️","☀️"]},
+  {colors:["#FF69B4","#FFB6C1","#FF1493"],emojis:["👨‍👩‍👧‍👦","💞","🧸"]},
+  {colors:["#00CED1","#20B2AA","#40E0D0"],emojis:["🏔️","🏝️","✈️"]},
+  {colors:["#FF00FF","#DA70D6","#9400D3"],emojis:["🦸‍♀️","✨","🦄"]},
+  {colors:["#EEE8AA","#9370DB","#BA55D3"],emojis:["🌌","🌠","🌙"]},
+  {colors:["#87CEFA","#FFB6C1","#ADD8E6"],emojis:["🌧️","🎶","☕"]},
+  {colors:["#FF4500","#FF1493","#FFD700"],emojis:["❤️","🔥","💖"]}
+];
+function triggerEffects(idx){const eff=sectionEffects[idx];
+  for(let i=0;i<5;i++) createFirework(random(100,fCanvas.width-100),random(100,fCanvas.height/2),eff.colors);
+  for(let i=0;i<3;i++) createShootingStar();
+  for(let i=0;i<5;i++) createEmoji(eff.emojis);
+}
+
+// Music play on click
+document.body.addEventListener('click',()=>{document.getElementById('bg-music').play();});
+</script>
+
+</body>
+</html>
